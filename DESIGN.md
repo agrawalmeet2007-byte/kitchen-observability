@@ -1,0 +1,9 @@
+# How a request reaches the dashboard
+
+An outlet finishes an order request and posts one observation to the collector. The outlet sends its code, the operation, HTTP status, elapsed milliseconds and the order value in paise. It forwards its opaque request ID in the X-Request-ID header. The collector issues an ID when the header is absent. A client that needs retries generates its own ID before sending.
+
+The service accepts only these fields and keeps the event in SQLite before acknowledging it. The request ID is the primary key. A repeated observation returns the saved event. Reusing the ID with different data returns HTTP 409. Within the 24-hour retention period, retries cannot inflate order counts. Each new observation also produces one line of JSON on standard output. A database commit and a console write are separate operations, so SQLite is the recovery source after a crash.
+
+Every five seconds the evaluator groups a rolling five-minute window by outlet. At least 20 observations are needed for either rule. Five percent or more server errors opens a failure incident. A nearest-rank p95 over 1,200 ms opens a latency incident. The evaluator persists state and emits a JSON record on transitions. Missing samples produce an explicit low-data state. An open incident stays open until enough fresh evidence shows recovery. Operators can look up a request even after it leaves the five-minute window.
+
+The single collector runs behind a private reverse proxy in an operational deployment. One collector owns the local SQLite volume. Logs are ready to forward to a central log collector. A separate demo mode generates synthetic observations for 12 city outlets using the same ingestion and evaluation code. It uses a different default data file and only accepts loopback connections unless explicitly bound inside a container.
