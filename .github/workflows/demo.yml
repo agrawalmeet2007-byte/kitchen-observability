@@ -1,0 +1,68 @@
+name: Record kitchen walkthrough
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/record.py', '.github/workflows/demo.yml']
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Set up the recorder
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium --only-shell
+      - name: Test and deploy the demo
+        shell: bash
+        run: |
+          mkdir -p evidence
+          python -m unittest discover -s tests -v 2>&1 | tee evidence/tests.txt
+          docker build -t kitchen-watch:demo .
+          docker run -d --name kitchen-demo -p 127.0.0.1:8080:8080 kitchen-watch:demo --demo
+          python scripts/smoke.py | tee evidence/deployment.txt
+      - name: Record five minutes of real browser interactions
+        run: |
+          python scripts/record.py
+          ffprobe -v error -show_entries format=duration -of csv=p=0 evidence/kitchen-watch.mp4 | grep '^300[.]'
+      - uses: actions/upload-artifact@v6
+        with:
+          name: walkthrough
+          path: |
+            evidence/*.mp4
+            evidence/*.png
+            evidence/*.txt
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: capture
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: walkthrough
+          path: evidence
+      - name: Publish the verified recording and deployment evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view kitchen-demo-v1 >/dev/null 2>&1; then
+            echo "The demo is already published. The new capture is available in the workflow artifacts."
+            exit 0
+          fi
+          gh release create kitchen-demo-v1 --target "$GITHUB_SHA" \
+            --title "Kitchen watch · Five-minute walkthrough" \
+            --notes "Captioned dashboard recording, screenshot, automated test results and deployment checks from a disposable Docker instance. All order traffic is simulated." \
+            evidence/kitchen-watch.mp4 evidence/dashboard.png evidence/deployment.txt evidence/tests.txt
