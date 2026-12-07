@@ -1,0 +1,32 @@
+name: Kitchen checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test the service and record the results
+        run: |
+          mkdir -p evidence
+          python -m unittest discover -s tests -v 2>&1 | tee evidence/tests.txt
+        shell: bash
+      - name: Build and start an isolated demo container
+        run: |
+          docker build -t kitchen-watch:${GITHUB_SHA} .
+          docker run -d --name kitchen-demo -p 127.0.0.1:8080:8080 kitchen-watch:${GITHUB_SHA} --demo
+      - name: Check the running container
+        shell: bash
+        run: python scripts/smoke.py | tee evidence/deployment.txt
+      - name: Save the test and deployment reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployment-proof
+          path: evidence/
+      - if: always()
+        run: docker rm -f kitchen-demo || true

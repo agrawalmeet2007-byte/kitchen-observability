@@ -1,0 +1,5 @@
+*
+!kitchen/
+!kitchen/*.py
+!kitchen/*.css
+kitchen/__pycache__/

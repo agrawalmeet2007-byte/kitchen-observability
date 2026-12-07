@@ -1,0 +1,9 @@
+Isolated local Python deployment · simulated orders
+Kitchen watch  /  deployment checks
+07/12/2026 19:19:21 IST
+HTTP 200   /healthz   evaluator ready
+HTTP 200   /metrics   12 outlets, 300 requests
+HTTP 200   /alerts    two active incidents
+K03 errors demo-02733f6b-K03-20 HTTP 503 231 ms ₹495.00
+K09 latency demo-02733f6b-K09-20 HTTP 201 1,860 ms ₹495.00
+PASS   Dashboard, metrics, alerts and request lookup agree.

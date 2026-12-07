@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5f0;color:#212c2b;font:15px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#123e39}
+nav,main{max-width:1250px;margin:auto;padding:0 32px}
+nav,form,summary{display:flex;align-items:center}
+nav{gap:32px;min-height:74px;flex-wrap:wrap;padding-block:13px}
+nav a{color:#fafff7;font-weight:500}
+a{text-decoration:none;color:#105d53;font-weight:600}
+a:hover{text-decoration:underline}
+.brand{font:bold 25px Georgia,serif;letter-spacing:-.7px;margin-right:20px}
+form{margin-left:auto}
+input,button{font:inherit;border:0;padding:9px 14px}
+input{border-radius:6px 0 0 6px;width:210px}
+button{background:#f0bb70;color:#30220f;border-radius:0 6px 6px 0;cursor:pointer;font-weight:bold}
+main{padding-block:27px}
+h1,h2{letter-spacing:-1px;margin:0 0 4px;font:normal 40px Georgia,serif}
+h2{font-size:26px;margin-top:26px}
+.stamp,p{color:#526561;margin:0 0 10px}
+.stamp{float:right;font-size:14px;margin-top:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid #cdd6cf;padding:17px 0;margin:18px 0 20px;color:#526561}
+strong{display:block;font-size:28px;color:#163e39;letter-spacing:-.9px;margin-top:3px}
+details{background:#fff1de;border-left:4px solid #ba502b;margin:6px 0;color:#824022;padding:10px 16px}
+summary{cursor:pointer;display:list-item}
+details p{margin:8px 15px 2px}
+.scroll,pre{margin:19px 0;overflow:auto;border-radius:9px;background:white;border:1px solid #dde3dc}
+table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left}
+th,td{padding:10px 17px;border-bottom:1px solid #e4e8e3}
+th{background:#e6ede6;font-size:13px;color:#39544e}
+tr:last-child td{border:0}
+tr:hover{background:#fafaf7}
+meter{width:65px;margin-right:13px;accent-color:#187965}
+small,.mono,pre{font-family:Consolas,monospace}
+small{color:#6d7d77;margin-right:8px}
+.ok{color:#157263}.bad{color:#ae3918;font-weight:600}.neutral{color:#696758}
+pre{padding:22px;background:#123e39;color:#f2efdd;font-size:16px}
+@media(max-width:850px){nav,main{padding-inline:16px}nav{gap:14px}.brand{width:100%}form{margin:0}.stamp{float:none}.stats{grid-template-columns:repeat(2,1fr);gap:18px}strong{font-size:21px}h1{font-size:32px}}
