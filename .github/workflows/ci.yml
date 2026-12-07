@@ -7,8 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Test the service and record the results
@@ -24,9 +24,11 @@ jobs:
         shell: bash
         run: python scripts/smoke.py | tee evidence/deployment.txt
       - name: Save the test and deployment reports
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: deployment-proof
           path: evidence/
+      - if: failure()
+        run: docker logs --tail 5 kitchen-demo || true
       - if: always()
         run: docker rm -f kitchen-demo || true

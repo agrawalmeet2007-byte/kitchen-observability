@@ -23,7 +23,7 @@ def check():
         try:
             if read("/healthz")["ready"]:
                 break
-        except URLError:
+        except (URLError, ConnectionError, TimeoutError):
             pass
         time.sleep(.5)
     else:

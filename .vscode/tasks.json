@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Kitchen watch - Start demo",
+      "type": "process",
+      "command": "python3",
+      "windows": {"command": "py"},
+      "args": ["run_demo.py"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "group": {"kind": "build", "isDefault": true},
+      "problemMatcher": []
+    },
+    {
+      "label": "Kitchen watch - Run tests",
+      "type": "process",
+      "command": "python3",
+      "windows": {"command": "py"},
+      "args": ["-m", "unittest", "discover", "-s", "tests", "-v"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "group": {"kind": "test", "isDefault": true},
+      "problemMatcher": []
+    }
+  ]
+}
