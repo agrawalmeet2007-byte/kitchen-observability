@@ -1,0 +1,12 @@
+GitHub Actions  /  Kitchen checks  /  Docker smoke test
+https://github.com/agrawalmeet2007-byte/kitchen-observability/actions/runs/47835730238
+Commit 1f7ac4add1e8bcfa6aef446165bc531c7b9caff7
+
+Kitchen watch  /  deployment checks
+07/12/2026 19:24:52 IST
+HTTP 200   /healthz   evaluator ready
+HTTP 200   /metrics   12 outlets, 300 requests
+HTTP 200   /alerts    two active incidents
+K03 errors demo-445f65ac-K03-20 HTTP 503 231 ms ₹495.00
+K09 latency demo-445f65ac-K09-20 HTTP 201 1,860 ms ₹495.00
+PASS   Dashboard, metrics, alerts and request lookup agree.
